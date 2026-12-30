@@ -20,7 +20,7 @@ jobs:
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
           TAG="${GITHUB_SHA::7}"
           docker build --build-arg VERSION="$TAG" --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -t "$IMAGE:$TAG" -t "$IMAGE:latest" .
-          docker run -d --name t -p 8080:8080 "$IMAGE:$TAG"
+          docker run -d --name teste -p 8080:8080 "$IMAGE:$TAG"
           curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/healthz
           curl -fsS http://127.0.0.1:8080/ | grep -q "$TAG"
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
